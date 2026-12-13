@@ -69,6 +69,7 @@ Known, not changed: Kill chain's stages are dragged and dropped, which not every
   a desk (the columns now share the width by content, long paths wrap, and each table scrolls sideways in its own area on a phone); and
   Web Server Vulnerability's three server cards squeezed onto one row on a phone, a few letters of log per line (one card to a row now:
   the 13 December phone fix had lifted their 300px minimum but not given each a row). Plants `--plant=under` and `--plant=cut` caught.
+  It hit-tests what is painted, so an overlay label that lets clicks through is not "hidden".
   `aaa-detail.mjs` also measures a line covered only along its top or bottom edge on the rows left showing, and trims a partly covered
   line to the outermost layer over it (calibrated in Core-2-Sims).
 - Calibrated on the pages as they were: the sweeps found every failure listed above; the click checker's first false alarms (text
