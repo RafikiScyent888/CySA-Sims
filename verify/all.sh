@@ -2,9 +2,11 @@
 # verify/all.sh: every check on every page, run from the repository root (needs Playwright and Chromium; not needed to run the site).
 #   AAA on painted pixels as each page opens, desk and phone (aaa-detail), then after pressing every tab, button and card (aaa-click),
 #   the program footer (footcheck), the Easier reading button and Back bar covering no words (covers), nothing wider than a phone (wide).
-# Exits non-zero if any page fails. Pages are listed in verify/pages.txt.
+# Also fails if any page names the old exam code CS0-003. Exits non-zero if any page fails. Pages are listed in verify/pages.txt.
 cd "$(dirname "$0")/.." || exit 2
 mapfile -t PS < verify/pages.txt; fail=0
+# the exam is CySA+ CS0-004 (the owner, 13 December 2026): no page, script or the README may name the old code
+old=$(grep -rl "CS0-003" --include="*.html" --include="*.js" --include="README.md" . | grep -v "^./verify/\|^./vendor/"); [ -n "$old" ] && { echo "OLD EXAM CODE CS0-003 in: $old"; fail=1; }
 for P in index.html "${PS[@]}"; do
   out=$(node verify/aaa-detail.mjs . "$P" both 2>&1); echo "$out" | grep "^== \| x "; echo "$out" | grep -q "^== .*: [1-9][0-9]* of" && fail=1
 done

@@ -9,8 +9,9 @@ A static dashboard (`index.html`) of 22 CySA+ performance-based practice simulat
 `SOC Analyst Simulation - ...` folders). `sim-common.js` draws the "Back to Dashboard" bar on every sim; `cwp-easier-reading.js`
 is the program's Easier reading button (shared with 33 sites, key `cwp-easier-reading`). GitHub Pages serves `main`.
 
-The pages still say CS0-003 (the dashboard, the README, the Log Analysis header); the Botnet lab says CS0-004. Which exam code to
-show is waiting on the owner.
+**Exam code: CS0-004** (the owner, 13 December 2026: "change CySA to CS0-004"). The dashboard, the README and the Log Analysis
+lab said CS0-003 until then; Log Analysis's "Objective 1.2" is the doc's "Analyze indicators of potential malicious activity", a number
+the owner's CS0-004 score report confirmed (see the CySA-questions repo). The answer key PDFs and the docx name no exam code.
 
 ## AAA contrast, footer, phone layouts, outside code (12-13 December 2026)
 

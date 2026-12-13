@@ -1,7 +1,7 @@
 # CySA+ Simulation Lab
 
 A tile-based dashboard for original, performance-based practice simulations (PBQs) covering
-CompTIA CySA+ (CS0-003) scenarios: incident and log analysis, kill chain identification,
+CompTIA CySA+ (CS0-004) scenarios: incident and log analysis, kill chain identification,
 vulnerability triage, configuration verification, and multi-phase SOC analyst workflows.
 
 **Educational use only.** This is a self-study practice tool built from original simulation
