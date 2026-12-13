@@ -53,7 +53,8 @@ Known, not changed: Kill chain's stages are dragged and dropped, which not every
 - `footcheck.mjs SITE PAGE...`: one footer, the exact wording, inside the window when scrolled to, not covered, not cut off, full
   width; desk and phone. `--plant=missing|words|covered|clipped` (all four caught).
 - `covers.mjs` (no words under the Easier reading button or the Back bar; caught Botnet's counter), `wide.mjs` (nothing wider than a
-  390px phone), `csspairs.mjs` (every CSS colour rule against its likely ground: a candidate list, not proof).
+  390px phone, and since 13 December 2026 no text pushed off the LEFT edge at desk or phone, which no scrollbar can reach: calibrated on
+  Security+ Sims' SSH Keys, where a footer in a centred flex row did it), `csspairs.mjs` (every CSS colour rule against its likely ground: a candidate list, not proof).
 - Calibrated on the pages as they were: the sweeps found every failure listed above; the click checker's first false alarms (text
   caught mid-fade, text behind a modal's backdrop, a native dropdown list drawn over the page) were each fixed in the checker and
   the real failures still caught.
