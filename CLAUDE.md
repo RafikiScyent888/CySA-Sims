@@ -1,0 +1,58 @@
+# CySA+ Sims — project context
+
+Read with `/root/.claude/CLAUDE.md`, which sets the rules and wins over this file: push to GitHub after each verified change,
+AAA contrast on painted pixels, the royal palette, the program footer.
+
+## What this is
+
+A static dashboard (`index.html`) of 22 CySA+ performance-based practice simulations, each its own HTML page (five of them in
+`SOC Analyst Simulation - ...` folders). `sim-common.js` draws the "Back to Dashboard" bar on every sim; `cwp-easier-reading.js`
+is the program's Easier reading button (shared with 33 sites, key `cwp-easier-reading`). GitHub Pages serves `main`.
+
+The pages still say CS0-003 (the dashboard, the README, the Log Analysis header); the Botnet lab says CS0-004. Which exam code to
+show is waiting on the owner.
+
+## AAA contrast, footer, phone layouts, outside code (12-13 December 2026)
+
+The owner, 12 December 2026: "Yes, start with CySA Sims and fix the footers" (the first site of the accreditation fixes).
+
+- **Contrast.** Every page has `<style id="aaa-contrast">` just before `</head>`. Light pages take the same hues deeper (buttons
+  `#0d47a1` blue, `#1b5e20` green, `#8e1414` red, white lettering over 7:1; text `#0a3a85`, `#0f4221`, `#7f1111`, greys `#444`);
+  dark pages take them lighter, mostly by resetting their `:root` colour variables (muted `#cbd5e1`, blue `#a8d4ff`/`#c4e0ff`,
+  green `#86efac`, red `#fecaca`, amber `#fcd34d`). A few colours written into the markup or scripts were changed in place.
+  - A button that can't be pressed yet is solid silver with dark lettering and a dashed edge, never faded (Attack Lifecycle,
+    SOC Simulation, Log Analysis Prev/Next/Submit, Web Server Verify). IOC Triage's locked parts are no longer faded: a dashed
+    edge marks them and their words say when they unlock. Log Analysis's not-chosen options, once answered, are no longer grey at
+    half strength.
+  - Real faults found on the way: SOC Simulation's current step number went dark on dark once that step was completed; Phishing's
+    close cross was black on the blue panel header; Botnet's "Nodes Inspected" counter sat under the floating Easier reading button.
+- **Footer.** `<footer id="cwp-footer">` with the program's full wording at the end of every sim, styled by
+  `<style id="cwp-footer-style">` (its own navy band, white lettering, so it reads the same on light and dark pages). On Botnet it
+  sits inside `.main-content` after the Submit bar (the page is one row of columns). The dashboard has its own footer, same words.
+- **Phone layouts.** Botnet, Environmental SLA, OWASP Workbench and Log Analysis were full-screen column layouts that left a phone a
+  sliver and could not scroll; under 860px they now stack and scroll (Botnet's topology lines are hidden there; the zone labels stay).
+  Kill chain, IT Help Desk, Web Server and Phishing ran off the side of a phone; under 700px they wrap.
+- **Outside code.** Nothing loads from a CDN. Font Awesome 6.4.0 is in `vendor/fontawesome-6.4.0/` (Log Analysis, Phishing).
+  Log Analysis's Tailwind is compiled once into `vendor/log-analysis-tailwind.css` from its own settings in `tools/tailwind/`;
+  if its Tailwind classes change, from the repository root:
+  `npx tailwindcss@3.4.19 -c tools/tailwind/tw.config.js -i tools/tailwind/tw.in.css -o vendor/log-analysis-tailwind.css --minify`
+  (it rebuilt byte for byte on 13 December 2026). The stray "[cite: 1]" in its header is gone.
+
+Known, not changed: Kill chain's stages are dragged and dropped, which not every phone supports.
+
+## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
+
+`verify/all.sh` runs them all over `verify/pages.txt` and the dashboard, and exits non-zero on any failure.
+- `aaa-detail.mjs SITE PAGE [desk|phone|both]`: AAA on painted pixels as the page opens (every text run, the page shot with the
+  glyphs hidden and transitions stopped, the pixels under each run sampled); lines a scrolling box hides are skipped, and with a
+  modal open only the modal's text is measured.
+- `aaa-click.mjs SITE PAGE`: the states a first view never sees: an answer in every dropdown, then every button, tab, radio,
+  checkbox and pressable card, one at a time, measured after each press (alerts dismissed, animations finished first), then
+  Easier reading on.
+- `footcheck.mjs SITE PAGE...`: one footer, the exact wording, inside the window when scrolled to, not covered, not cut off, full
+  width; desk and phone. `--plant=missing|words|covered|clipped` (all four caught).
+- `covers.mjs` (no words under the Easier reading button or the Back bar; caught Botnet's counter), `wide.mjs` (nothing wider than a
+  390px phone), `csspairs.mjs` (every CSS colour rule against its likely ground: a candidate list, not proof).
+- Calibrated on the pages as they were: the sweeps found every failure listed above; the click checker's first false alarms (text
+  caught mid-fade, text behind a modal's backdrop, a native dropdown list drawn over the page) were each fixed in the checker and
+  the real failures still caught.

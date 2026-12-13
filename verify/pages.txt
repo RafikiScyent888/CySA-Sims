@@ -1,0 +1,22 @@
+1.Cybersecurity Investigation.html
+2.Kill chain.html
+3.Vulnerability Remediation.html
+4.Cybersecurity Configuration.html
+5.Security Analysis .html
+6.IT Help Desk.html
+7.Cybersecurity Suspicous Login.html
+8.Web Server Vulnerability.html
+9.Security Incident.html
+10. Phishing Log Review.html
+CySA+ Analyst Workbench OWASP Top 10 Assessment and CVSS Triage Simulator.html
+CySA+ SOC Simulation.html
+IOC Triage - Analyst Decision Lab.html
+Security Incident Ticket Analysis.html
+SOC Analyst Simulation - Attack Lifecycle Identification (Cyber Kill Chain)/SOC Analyst Simulation – Attack Lifecycle Identification (Cyber Kill Chain).html
+SOC Analyst Simulation - Endpoint Behavioral Analysis Simulation - Process & Persistence/Endpoint Behavioral Analysis Simulation - Process & Persistence.html
+SOC Analyst Simulation - Incident Kill Chain Analysis/SOC Analyst Simulation - Incident Kill Chain Analysis.html
+SOC Analyst Simulation - Log Correlation - Phishing to C2/SOC Analyst Correlation Lab - Phishing to C2.html
+SOC Analyst Simulation - Web Exploitation, Directory Traversal & Data Exposure/SOC Analyst Simulation - Web Exploitation, Directory Traversal & Data Exposure.html
+Environmental SLA Evaluation.html
+Botnet Incident Response Lab.html
+CySA_Log_Analysis.html

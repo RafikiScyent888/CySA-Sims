@@ -5,34 +5,11 @@
 <script src="cwp-easier-reading.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CySA+ (CS0-003) Real-World Malicious Log Analysis Lab</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        },
-                        terminal: {
-                            bg: '#020617',
-                            border: '#1e293b',
-                            text: '#38bdf8',
-                            code: '#4ade80'
-                        }
-                    },
-                    fontFamily: {
-                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace'],
-                        sans: ['Inter', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind, compiled once from this page's own settings (12 December 2026) and kept with the site, so the page
+         works on networks that block outside sites. Regenerate it if the page gains Tailwind classes. -->
+    <link rel="stylesheet" href="vendor/log-analysis-tailwind.css">
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome-6.4.0/css/all.min.css">
     <style>
         /* Custom scrollbar styling for compact fit-to-screen dashboard */
         .custom-scrollbar::-webkit-scrollbar {
@@ -52,6 +29,39 @@
     </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Real-World Log Analysis Lab", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+/* the greys and accents this dark page uses for words, lightened to 7:1 on its darkest and lightest panels */
+.text-slate-500,.text-slate-600{color:#cbd5e1}
+.text-slate-300,.text-slate-400,.hover\:text-slate-200:hover{color:#e2e8f0}
+.text-sky-400,.hover\:text-sky-400:hover{color:#7dd3fc}
+.text-rose-400{color:#fda4af}
+.text-emerald-400{color:#6ee7b7}
+.text-amber-400{color:#fcd34d}
+.text-amber-300{color:#fde68a}
+.bg-sky-600{background-color:#0d47a1}
+.hover\:bg-sky-500:hover{background-color:#0a3a85}
+/* an option not chosen, once answered, stays readable (it was grey at half strength); its plain ground and no tick or cross mark it */
+.opacity-50{opacity:1}
+/* Prev, Next and Submit while they can't be pressed: solid silver, dark lettering, a dashed edge (they were faded to 40%) */
+#btn-prev:disabled,#btn-next:disabled,#submit-btn:disabled{opacity:1 !important;background:#cbd5e1 !important;color:#0b1220 !important;border:2px dashed #475569 !important}
+/* phone and narrow tablet: the three columns stack and the page scrolls (side by side, the log and the analysis were cut off) */
+@media (max-width:860px){
+  body.h-screen{height:auto;width:auto;overflow:visible}
+  body > header.h-14{height:auto;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
+  body > div.flex-1 > section > div.bg-slate-900{flex-wrap:wrap;gap:8px}
+  body > div.flex-1{flex-direction:column;overflow:visible}
+  body > div.flex-1 > aside,body > div.flex-1 > section{width:auto;border-left:0;border-right:0;border-bottom:1px solid #1e293b;overflow:visible}
+  #scenario-nav{max-height:320px}
+  body > div.flex-1 > section > .flex-1,body > div.flex-1 > aside:last-child > .flex-1{overflow:visible}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body class="h-screen w-screen overflow-hidden text-slate-100 font-sans flex flex-col bg-slate-950 selection:bg-sky-500 selection:text-slate-950">
 
@@ -63,7 +73,7 @@
             </div>
             <div>
                 <h1 class="font-bold text-sm sm:text-base text-white leading-none">CySA+ Real-World Log Analysis Lab</h1>
-                <p class="text-[11px] text-sky-400 font-medium mt-0.5">CS0-003 Objective 1.2: Analyzing Indicators of Malicious Activity (Authentic Vendor Telemetry)[cite: 1]</p>
+                <p class="text-[11px] text-sky-400 font-medium mt-0.5">CS0-003 Objective 1.2: Analyzing Indicators of Malicious Activity (Authentic Vendor Telemetry)</p>
             </div>
         </div>
 
@@ -1313,5 +1323,6 @@ Content-Type: text/html; charset="UTF-8"
             }
         }
     </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

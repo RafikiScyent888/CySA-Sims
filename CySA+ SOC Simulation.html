@@ -147,6 +147,22 @@
   </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("SecOps Horizon: Tier 1 SOC Induction Portal", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+:root{--muted:#cbd5e1;--accent:#c4e0ff;--success:#86efac;--danger:#fecaca;--warning:#fcd34d}
+/* the step being worked on keeps its light number even once completed (the completed rule had darkened its ground under dark lettering) */
+.pipeline-step.active.completed .step-num{background-color:var(--accent);color:var(--bg)}
+.pipeline-step.completed .step-num{color:var(--success)}
+.pipeline-step.active.completed .step-num{color:var(--bg)}
+/* a button that can't be pressed yet stays readable: solid silver, dark lettering, a dashed edge (it was faded to 40%) */
+.btn:disabled,.btn.primary:disabled{opacity:1;background-color:#cbd5e1;color:#0b1220;border:2px dashed #475569}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
 
@@ -457,7 +473,7 @@
       </div>
       <div style="padding: 20px; overflow-y: auto; background-color: var(--terminal-bg); flex-grow: 1;">
         <pre style="line-height: 1.6; color: #34d399;">
-<span style="color: #6272a4;"># Engine isolating frame handshake reference data sequence: frame.number == 1422</span>
+<span style="color: #b4bce0;"># Engine isolating frame handshake reference data sequence: frame.number == 1422</span>
 
 Frame 1422: 432 bytes on interface card wire, 432 bytes captured
 Transmission Control Protocol, Src Port: 55431, Dst Port: 80, Seq: 1, Ack: 1, Len: 378
@@ -829,5 +845,6 @@ Your mission is to execute our incident response cycle standard. Go to your acti
       startGlobalTimer(1800);
     };
   </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

@@ -267,9 +267,29 @@
         }
     </style>
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome-6.4.0/css/all.min.css">
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Phishing Attack Simulation", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+.button,.panel-header{background-color:#0d47a1}
+.button:hover{background-color:#0a3a85}
+/* the panel's close cross sits on the deeper blue: white */
+.panel-header .close-btn{color:#fff}
+.router-icon{background-color:#0d47a1}
+.email-icon,.firewall-icon{background-color:#8e1414}
+.cloud-icon{background-color:#3d4448}
+.feedback{color:#0f4221}
+.incorrect{color:#7f1111}
+/* phone: the network diagram's devices wrap instead of running off the screen */
+@media (max-width:700px){.network-row,.internet{flex-wrap:wrap;gap:12px;justify-content:center}}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
     <div class="container">
@@ -303,7 +323,7 @@
                 <p>Dear Valued Employee,</p>
                 <p>This is an urgent message from IT department. Our security system has detected unauthorized access attempts to your account.</p>
                 <p>To protect your information, you must verify your credentials immediately by clicking the link below:</p>
-                <p><a href="#" style="color: blue; text-decoration: underline;">https://secure-credential-update.company-portal.com</a></p>
+                <p><a href="#" style="color: #0a3a85; text-decoration: underline;">https://secure-credential-update.company-portal.com</a></p>
                 <p>Failure to update your credentials within 24 hours will result in account suspension.</p>
                 <p>Thank you for your cooperation,<br>IT Security Team</p>
             </div>
@@ -691,5 +711,6 @@
             }
         }
     </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

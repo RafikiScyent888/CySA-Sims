@@ -195,6 +195,21 @@
     </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Malicious Behavior Analysis", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+.tab.active,.tab-nav-item.active,.submit-btn{background-color:#0d47a1}
+.submit-btn:hover{background-color:#0a3a85}
+#resetBtn.submit-btn{background-color:#8e1414 !important}
+#resetBtn.submit-btn:hover{background-color:#6d0f0f !important}
+.tab-title{color:#444}
+.status-bar{color:#444}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
     <div class="main-container">
@@ -208,7 +223,7 @@
             
             <p class="intro-text"></p>
             
-            <div class="lab-instructions" style="color: blueviolet;">
+            <div class="lab-instructions" style="color: #4a148c;">
                 <p>Select the command that generated the output in tabs 1 and 2.</p>
                 <p>Review the output text in all tabs and identify the file responsible for the malicious behavior.</p>
             </div>
@@ -303,8 +318,8 @@ Hash                                File
             
             <div class="form-section">
                 <div class="form-column">
-                    <label for="command1" style="color: red; font-weight: bold;">Select the command that generated the output in tab 1:</label>
-                    <select id="command1" style="border: 2px solid red; color: red; font-weight: bold;">
+                    <label for="command1" style="color: #9a1515; font-weight: bold;">Select the command that generated the output in tab 1:</label>
+                    <select id="command1" style="border: 2px solid #9a1515; color: #9a1515; font-weight: bold;">
                         <option value="">Select command</option>
                         <option value="netstat -bo">netstat -bo</option>
                         <option value="tasklist">tasklist</option>
@@ -313,8 +328,8 @@ Hash                                File
                         <option value="taskkill /f1">taskkill /f1</option>
                     </select>
                     
-                    <label for="command2" style="margin-top: 20px; color: red; font-weight: bold;">Select the command that generated the output in tab 2:</label>
-                    <select id="command2" style="border: 2px solid red; color: red; font-weight: bold;">
+                    <label for="command2" style="margin-top: 20px; color: #9a1515; font-weight: bold;">Select the command that generated the output in tab 2:</label>
+                    <select id="command2" style="border: 2px solid #9a1515; color: #9a1515; font-weight: bold;">
                         <option value="">Select command</option>
                         <option value="netstat -bo">netstat -bo</option>
                         <option value="tasklist">tasklist</option>
@@ -325,8 +340,8 @@ Hash                                File
                 </div>
                 
                 <div class="form-column">
-                    <p style="color: red; font-weight: bold;">Identify the file responsible for the malicious behavior:</p>
-                    <div class="radio-group" style="color: red; font-weight: bold;">
+                    <p style="color: #9a1515; font-weight: bold;">Identify the file responsible for the malicious behavior:</p>
+                    <div class="radio-group" style="color: #9a1515; font-weight: bold;">
                         <div class="radio-option">
                             <input type="radio" id="calendar" name="malicious-file" value="calendar.dat">
                             <label for="calendar">calendar.dat</label>
@@ -433,5 +448,6 @@ Hash                                File
             document.getElementById('answerSection').classList.add('hidden');
         });
     </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

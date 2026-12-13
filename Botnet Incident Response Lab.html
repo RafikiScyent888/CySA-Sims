@@ -448,6 +448,32 @@
     </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Botnet Incident Response Lab", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+:root{--text-muted:#cbd5e1;--accent-blue:#0d47a1}
+.btn-primary:hover{background-color:#0a3a85}
+/* desk: the Easier reading button floats in the top corner; keep the "Nodes Inspected" counter clear of it */
+@media (min-width:861px){.header-bar{padding-right:260px}}
+/* phone and narrow tablet: one column that scrolls (the sidebar and the workspace side by side left the workspace a sliver) */
+@media (max-width:860px){
+  body{display:block;height:auto;overflow:visible}
+  .app-container{flex-direction:column;width:auto;height:auto}
+  .sidebar{width:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 16px}
+  .main-content{overflow:visible}
+  .header-bar{height:auto;flex-wrap:wrap;gap:8px;padding:12px 16px}
+  .workspace-body{padding:16px}
+  .topology-container{padding:16px}
+  .topology-grid{flex-direction:column;gap:20px}
+  .topology-svg{display:none}
+  .footer-bar{flex-wrap:wrap;padding:14px 16px}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
 
@@ -616,6 +642,7 @@
             <button class="btn btn-secondary" onclick="resetSimulation()">Reset Session & Randomize Fault</button>
             <button class="btn btn-primary" onclick="submitAssessment()">Submit Audit Findings</button>
         </div>
+        <footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
     </div>
 </div>
 

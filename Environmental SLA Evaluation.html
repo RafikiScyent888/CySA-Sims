@@ -237,6 +237,36 @@
     </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Environmental SLA Evaluation", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+/* buttons: deeper blue and red under white lettering; the light blue moves to the lines and headings that sit on the dark panels */
+:root{--text-muted:#c8c8c8;--accent:#0d47a1;--accent-hover:#0a3a85;--danger:#8e1414}
+.btn-remediate:hover{background-color:#6d0f0f}
+.tab.active{border-bottom-color:#90caf9}
+.server-item.active{border-left-color:#90caf9}
+.directive-box,.env-policy{border-left-color:#90caf9}
+.status-correct{color:#9ef0bb}
+.status-incorrect{color:#ffb4ae}
+.sla-row-emergency td{color:#ffb4ae}
+.sla-row-critical td{color:#ffd0c8}
+/* phone and narrow tablet: the three panels stack and the page scrolls (side by side, the asset list was a sliver and the rest cut off) */
+@media (max-width:860px){
+  body{height:auto;overflow:visible;padding:12px}
+  .scenario-selector{flex-wrap:wrap;gap:8px}
+  .main-container{flex-direction:column;overflow:visible}
+  .server-list,.sla-panel{overflow:visible;flex:none}
+  .server-details{flex:none}
+  .tabs{flex-wrap:wrap}
+  .tab{padding:10px 12px}
+  .sla-table{display:block;overflow-x:auto}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
 
@@ -279,7 +309,7 @@
 
         <!-- Right: Permanent SLA Policy -->
         <div class="sla-panel">
-            <h3 style="text-align: center; margin-bottom: 5px; color: var(--accent);">Corporate SLA Policy</h3>
+            <h3 style="text-align: center; margin-bottom: 5px; color: #90caf9;">Corporate SLA Policy</h3>
             <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-bottom: 10px;">Timeframes begin upon scanner detection.</p>
             
             <table class="sla-table">
@@ -495,7 +525,7 @@
         data[scenarioId].servers.forEach((server, index) => {
             const div = document.createElement('div');
             div.className = 'server-item';
-            div.innerHTML = `<strong>${server.id}</strong><br><span style="font-size: 0.85em; color: #aed581;">${server.info.split('<br>')[0]}</span>`;
+            div.innerHTML = `<strong>${server.id}</strong><br><span style="font-size: 0.85em; color: #dcefc4;">${server.info.split('<br>')[0]}</span>`;
             div.onclick = () => selectServer(index, div);
             listDiv.appendChild(div);
         });
@@ -560,5 +590,6 @@
     }
 </script>
 
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

@@ -417,6 +417,34 @@
     </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Analyst Workbench: OWASP Top 10 & CVSS Triage", "index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+:root{--text-muted:#cbd5e1;--primary-accent:#7dd3fc;--primary-hover:#bae6fd;--success:#86efac;--error:#fca5a5;--accent:#fcd34d}
+.btn-assist:hover{background-color:#7c2d12}
+.log-highlight{color:#fda4af}
+.log-context,.vector-string-box{color:#86efac}
+/* phone and narrow tablet: header, evidence and tasks stack and the page scrolls (side by side, the tasks were cut off) */
+@media (max-width:860px){
+  body{height:auto;overflow:visible}
+  header{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
+  .controls{flex-wrap:wrap;gap:10px}
+  main{flex-direction:column;overflow:visible}
+  .workspace-left{border-right:0;border-bottom:2px solid var(--border-color);overflow:visible}
+  .tabs{flex-wrap:wrap}
+  .tab{padding:12px 14px}
+  .tab-content{padding:16px}
+  .workspace-right{padding:16px;overflow:visible}
+  .task-card{padding:16px}
+  .decoder-row{grid-template-columns:1fr}
+  .decoder-raw{border-right:0;border-bottom:1px solid var(--border-color)}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
 
@@ -916,12 +944,12 @@
 
             if (allCorrect) {
                 banner.style.backgroundColor = "rgba(34, 197, 94, 0.15)";
-                banner.style.color = "#4ade80";
+                banner.style.color = "#86efac";
                 banner.style.borderColor = "var(--success)";
                 banner.innerText = "SUCCESS: All structural vulnerability mappings and CVSS profiles match official validations.";
             } else {
                 banner.style.backgroundColor = "rgba(239, 68, 68, 0.15)";
-                banner.style.color = "#f87171";
+                banner.style.color = "#fecaca";
                 banner.style.borderColor = "var(--error)";
                 banner.innerText = "CRITICAL METRIC MISALIGNMENT: Vector parameters are incongruent. Review the instructor analysis ledger.";
             }
@@ -934,5 +962,6 @@
             loadScenario(0);
         };
     </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>
