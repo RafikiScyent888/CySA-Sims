@@ -55,6 +55,13 @@ Known, not changed: Kill chain's stages are dragged and dropped, which not every
 - `covers.mjs` (no words under the Easier reading button or the Back bar; caught Botnet's counter), `wide.mjs` (nothing wider than a
   390px phone, and since 13 December 2026 no text pushed off the LEFT edge at desk or phone, which no scrollbar can reach: calibrated on
   Security+ Sims' SSH Keys, where a footer in a centred flex row did it), `csspairs.mjs` (every CSS colour rule against its likely ground: a candidate list, not proof).
+- Since 13 December 2026 (found while doing Core 1 Sims): `aaa-detail.mjs` also skips text off the page and text covered by an opaque
+  layer or a dimming backdrop (measuring the uncovered part of a partly covered line), counts a layer as a modal only for its part on
+  screen (a closed side panel parked off screen took 90% of a phone and blanked the measurement), measures only a `<dialog>` opened with
+  `showModal()`, and counts a line below the window as under a window-wide dimming backdrop unless it sits in a layer above it.
+  `covers.mjs` also finds anything under the page's own layers pinned at the top (a sticky header, a fixed button) as the page opens.
+  Each was calibrated with planted faults (see Core-1-Sims' CLAUDE.md). Every page here passed the new versions on 13 December 2026
+  (all 23 pages, as they open and after every press).
 - Calibrated on the pages as they were: the sweeps found every failure listed above; the click checker's first false alarms (text
   caught mid-fade, text behind a modal's backdrop, a native dropdown list drawn over the page) were each fixed in the checker and
   the real failures still caught.
