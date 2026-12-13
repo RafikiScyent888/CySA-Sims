@@ -62,6 +62,15 @@ Known, not changed: Kill chain's stages are dragged and dropped, which not every
   `covers.mjs` also finds anything under the page's own layers pinned at the top (a sticky header, a fixed button) as the page opens.
   Each was calibrated with planted faults (see Core-1-Sims' CLAUDE.md). Every page here passed the new versions on 13 December 2026
   (all 23 pages, as they open and after every press).
+- `overlap.mjs` (13 December 2026, from the Core 2 Sims pass): no words hidden by the page's own layout as it opens, desk and phone,
+  the whole page a window at a time: a line drawn over by another part of the page in the normal flow, or running past the edge of a
+  box that hides its overflow and doesn't scroll (scrolled-out lines and ellipses don't count). It found two live faults here, fixed
+  the same day: Endpoint Behavioral Analysis's process table was wider than its card, which cut off the User and Start columns even on
+  a desk (the columns now share the width by content, long paths wrap, and each table scrolls sideways in its own area on a phone); and
+  Web Server Vulnerability's three server cards squeezed onto one row on a phone, a few letters of log per line (one card to a row now:
+  the 13 December phone fix had lifted their 300px minimum but not given each a row). Plants `--plant=under` and `--plant=cut` caught.
+  `aaa-detail.mjs` also measures a line covered only along its top or bottom edge on the rows left showing, and trims a partly covered
+  line to the outermost layer over it (calibrated in Core-2-Sims).
 - Calibrated on the pages as they were: the sweeps found every failure listed above; the click checker's first false alarms (text
   caught mid-fade, text behind a modal's backdrop, a native dropdown list drawn over the page) were each fixed in the checker and
   the real failures still caught.

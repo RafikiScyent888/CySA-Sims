@@ -289,6 +289,16 @@
 <style id="aaa-contrast">
 /* AAA contrast (12 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
 :root{--muted:#cbd5e1}
+/* the evidence tables: long paths and command lines wrap, so on a desk every column fits the card; each table also scrolls sideways in
+   its own area, so on a phone no column is out of reach (the card hides what overflows: the User and Start columns were cut off at its
+   edge, even on a desk. Found by overlap.mjs, 13 December 2026) */
+.table-scroll{max-width:100%;overflow-x:auto}
+#procTable td,#treeTable td,#persistTable td{overflow-wrap:anywhere}
+/* the columns share the width by what is in them (fixed widths left Path about 40px wide); on a phone each table keeps a working
+   width and scrolls sideways */
+#procTable th,#persistTable th{width:auto!important}
+#procTable td:first-child,#procTable td:last-child{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:700px){#procTable,#persistTable{min-width:640px}}
 </style>
 <style id="cwp-footer-style">
 /* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
@@ -355,7 +365,7 @@
         <div class="divider"></div>
 
         <h3 style="margin:0 0 10px; font-size:13px;">Process List (Snapshot)</h3>
-        <table id="procTable" aria-label="Process list table">
+        <div class="table-scroll"><table id="procTable" aria-label="Process list table">
           <thead>
             <tr>
               <th style="width:70px">PID</th>
@@ -367,12 +377,12 @@
             </tr>
           </thead>
           <tbody></tbody>
-        </table>
+        </table></div>
 
         <div class="divider"></div>
 
         <h3 style="margin:0 0 10px; font-size:13px;">Process Lineage (Selected Relationships)</h3>
-        <table id="treeTable" aria-label="Process lineage table">
+        <div class="table-scroll"><table id="treeTable" aria-label="Process lineage table">
           <thead>
             <tr>
               <th>Parent → Child</th>
@@ -380,13 +390,13 @@
             </tr>
           </thead>
           <tbody></tbody>
-        </table>
+        </table></div>
 
         <div class="divider"></div>
 
         <div id="persistenceBlock" class="hidden">
           <h3 style="margin:0 0 10px; font-size:13px;">Persistence Indicators (If Relevant)</h3>
-          <table id="persistTable" aria-label="Persistence table">
+          <div class="table-scroll"><table id="persistTable" aria-label="Persistence table">
             <thead>
               <tr>
                 <th style="width:140px">Type</th>
@@ -396,7 +406,7 @@
               </tr>
             </thead>
             <tbody></tbody>
-          </table>
+          </table></div>
           <p class="smallNote">
             Note: Not every persistence artifact indicates malicious behavior. Evaluate whether it aligns with the suspicious execution chain.
           </p>

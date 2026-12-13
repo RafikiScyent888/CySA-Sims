@@ -47,17 +47,24 @@ export async function measure(p) {
            dims the page behind a dialog. Only for lines inside the window as it stands at the top. Added 13 Dec 2026. */
         { const cy = (b.top + b.bottom) / 2;
           if (bd && cy >= innerHeight && !overBd(el)) continue;
-          const coverAt = cx => { if (!(cx > 0 && cy > 0 && cx < innerWidth && cy < innerHeight)) return null; const hit = document.elementFromPoint(cx, cy);
+          const coverAt = (cx, yy = cy) => { if (!(cx > 0 && yy > 0 && cx < innerWidth && yy < innerHeight)) return null; const hit = document.elementFromPoint(cx, yy);
             if (!hit || hit === el || el.contains(hit) || hit.contains(el)) return null;
-            for (let h = hit; h && !h.contains(el); h = h.parentElement) { const hs = getComputedStyle(h); const m = hs.backgroundColor.match(/[\d.]+/g); const al = m ? (m.length > 3 ? +m[3] : 1) : 0;
+            /* the outermost opaque layer over the point, not the first one: a list item inside a floating window would leave the window's own
+               border and padding in the sample (13 Dec 2026, Core 2 Sims' Port Forwarding results) */
+            let best = null; for (let h = hit; h && !h.contains(el); h = h.parentElement) { const hs = getComputedStyle(h); const m = hs.backgroundColor.match(/[\d.]+/g); const al = m ? (m.length > 3 ? +m[3] : 1) : 0;
               const r2 = h.getBoundingClientRect(); const wide = hs.position === 'fixed' && Math.max(0, Math.min(r2.right, innerWidth) - Math.max(r2.left, 0)) * Math.max(0, Math.min(r2.bottom, innerHeight) - Math.max(r2.top, 0)) >= 0.9 * innerWidth * innerHeight;
-              if (al >= 0.5 || (hs.backgroundImage && hs.backgroundImage !== 'none') || /^(IMG|CANVAS|VIDEO|SVG)$/i.test(h.tagName) || (wide && (al >= 0.25 || /blur/.test(hs.backdropFilter || '')))) return r2; }
-            return null; };
+              if (al >= 0.5 || (hs.backgroundImage && hs.backgroundImage !== 'none') || /^(IMG|CANVAS|VIDEO|SVG)$/i.test(h.tagName) || (wide && (al >= 0.25 || /blur/.test(hs.backdropFilter || '')))) best = r2; }
+            return best; };
           /* covered in the middle: the line is hidden; covered only at one end (a panel over its start or its end): measure the part left showing */
           if (coverAt((l + rr) / 2)) continue;
           const cl = coverAt(l + 2); if (cl) l = Math.max(l, cl.right + 1);
           const cr = coverAt(rr - 2); if (cr) rr = Math.min(rr, cr.left - 1);
-          if (rr - l < 6) continue; }
+          if (rr - l < 6) continue;
+          /* and covered only along its top or bottom edge (a floating window's border over a pixel row of the line box): the rows left
+             showing. Added 13 Dec 2026 (Core 2 Sims' Port Forwarding results window over a label's top row). */
+          const ct = coverAt((l + rr) / 2, tp + 0.5); if (ct) tp = Math.max(tp, ct.bottom + 1);
+          const cb = coverAt((l + rr) / 2, bt - 0.5); if (cb) bt = Math.min(bt, cb.top - 1);
+          if (bt - tp < 3) continue; }
         const inSvg = !!el.closest('svg'); let col = cs.color;
         if (inSvg && /^rgba?\(/.test(cs.fill)) col = cs.fill;
         const tf = cs.webkitTextFillColor; if (!inSvg && tf && /^rgba?\(/.test(tf) && tf !== cs.color) col = tf;
